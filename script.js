@@ -124,6 +124,25 @@
         card.style.transform = '';
       });
     });
+
+    // Dedicated deeper 3D interactive tilt for standalone transparent logos
+    document.querySelectorAll('[data-tilt-logo]').forEach((wrap) => {
+      const img = wrap.querySelector('img');
+      if (!img) return;
+      wrap.addEventListener('pointermove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const ry = (x - 0.5) * 26;
+        const rx = (0.5 - y) * 20;
+        img.style.animation = 'none';
+        img.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(14px) scale(1.04)`;
+      });
+      wrap.addEventListener('pointerleave', () => {
+        img.style.transform = '';
+        img.style.animation = '';
+      });
+    });
   }
 
   /* ---------------- Services Filter ---------------- */
